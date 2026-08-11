@@ -2,6 +2,10 @@
 
 An Electron chat client for running LLMs locally (Ollama or LM Studio) with a built-in tmux-powered terminal for executing generated code.
 
+![AgenticTerminal screenshot 1](screenshot_1.png)
+
+![AgenticTerminal screenshot 2](screenshot_2.png)
+
 ## Features
 
 - Chat with local models through configurable client profiles (Ollama, LM Studio)
