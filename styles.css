@@ -30,6 +30,62 @@ body {
   user-select: none;
 }
 
+header-component {
+  display: block;
+}
+
+chat-history {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+terminal-panel,
+input-bar,
+settings-modal,
+run-modal {
+  display: block;
+}
+
+terminal-panel.hidden,
+settings-modal.hidden,
+run-modal.hidden {
+  display: none;
+}
+
+/* Resize handle between chat and terminal */
+.resize-handle {
+  height: 6px;
+  cursor: ns-resize;
+  background: var(--surface);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.resize-handle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 2px;
+  background: var(--muted);
+  border-radius: 1px;
+  opacity: 0.4;
+}
+
+.resize-handle:hover::after {
+  opacity: 0.8;
+}
+
+.resize-handle.hidden {
+  display: none;
+}
+
 /* Title bar */
 .titlebar {
   display: flex;
@@ -467,7 +523,7 @@ body {
 .terminal {
   display: flex;
   flex-direction: column;
-  height: 220px;
+  height: 100%;
   flex-shrink: 0;
   background: #11111b;
   border-top: 1px solid rgba(255, 255, 255, 0.06);

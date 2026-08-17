@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; style-src 'self'"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'"
     />
     <title>AgenticTerminal</title>
     <link rel="stylesheet" href="styles.css" />
@@ -12,100 +12,21 @@
       rel="stylesheet"
       href="./node_modules/@highlightjs/cdn-assets/styles/github-dark.min.css"
     />
+    <script src="./components/HeaderComponent.js"></script>
+    <script src="./components/ChatHistoryComponent.js"></script>
+    <script src="./components/TerminalPanelComponent.js"></script>
+    <script src="./components/InputBarComponent.js"></script>
+    <script src="./components/SettingsModalComponent.js"></script>
+    <script src="./components/RunModalComponent.js"></script>
   </head>
   <body>
-    <header class="titlebar">
-      <span class="dot" style="background: #f38ba8"></span>
-      <span class="dot" style="background: #f9e2af"></span>
-      <span class="dot" style="background: #a6e3a1"></span>
-      <h1>AgenticTerminal</h1>
-      <span id="session-label" class="session-label">No session</span>
-      <span id="profile-label" class="session-label">No profile</span>
-      <button id="term-toggle" class="settings-btn">Terminal</button>
-      <button id="clear-btn" class="settings-btn">Clear</button>
-      <button id="settings-btn" class="settings-btn">Settings</button>
-    </header>
-
-    <main id="history" class="history">
-    </main>
-
-    <section id="terminal" class="terminal hidden">
-      <div class="term-bar">
-        <span class="term-title">Terminal</span>
-        <span id="term-session" class="term-session">No session</span>
-        <button id="term-clear" class="term-btn">Clear</button>
-        <button id="term-close" class="term-btn">Hide</button>
-      </div>
-      <pre id="term-output" class="term-output" tabindex="0"></pre>
-    </section>
-
-    <footer class="input-row">
-      <div id="autocomplete" class="autocomplete hidden"></div>
-      <button id="tag-btn" class="tag-btn chat" title="Code language tag">chat</button>
-      <button id="mode-btn" class="mode-btn ask" title="Toggle code run mode">Ask</button>
-      <input
-        id="input"
-        type="text"
-        placeholder="Type your message here..."
-        autocomplete="off"
-      />
-      <button id="send">Send</button>
-    </footer>
-
-    <div id="settings-modal" class="modal-overlay hidden">
-      <div class="modal">
-        <h2>Settings</h2>
-        <label>
-          Active profile
-          <select id="cfg-profiles"></select>
-        </label>
-        <div class="profile-actions">
-          <button id="cfg-new" class="secondary">New</button>
-          <button id="cfg-delete" class="secondary">Delete</button>
-        </div>
-        <label>
-          Name
-          <input id="cfg-name" type="text" autocomplete="off" />
-        </label>
-        <label>
-          Client
-          <select id="cfg-client">
-            <option value="ollama">ollama</option>
-            <option value="lmstudio">lmstudio</option>
-          </select>
-        </label>
-        <label>
-          URL
-          <input id="cfg-url" type="text" autocomplete="off" />
-        </label>
-        <label>
-          Model
-          <input id="cfg-model" type="text" autocomplete="off" />
-        </label>
-        <label>
-          API key
-          <input id="cfg-api-key" type="password" autocomplete="off" />
-        </label>
-        <div class="modal-actions">
-          <button id="cfg-cancel" class="secondary">Cancel</button>
-          <button id="cfg-save">Save</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="run-modal" class="modal-overlay hidden">
-      <div class="modal">
-        <h2>Run this code?</h2>
-        <p class="modal-hint">
-          This will execute the code below on your machine using python3.
-        </p>
-        <textarea id="run-code" class="run-code" spellcheck="false"></textarea>
-        <div class="modal-actions">
-          <button id="run-cancel" class="secondary">Cancel</button>
-          <button id="run-confirm">Run</button>
-        </div>
-      </div>
-    </div>
+    <header-component></header-component>
+    <chat-history></chat-history>
+    <div id="resize-handle" class="resize-handle hidden"></div>
+    <terminal-panel class="hidden"></terminal-panel>
+    <input-bar></input-bar>
+    <settings-modal class="hidden"></settings-modal>
+    <run-modal class="hidden"></run-modal>
 
     <script src="./node_modules/marked/lib/marked.umd.js"></script>
     <script src="./node_modules/@highlightjs/cdn-assets/highlight.min.js"></script>
